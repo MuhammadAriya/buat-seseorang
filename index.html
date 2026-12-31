@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Kamu ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .heart {
+      font-size: 64px;
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 12px;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    h1 { font-size: 1.7rem; margin-bottom: 10px; }
+    p { font-size: 1rem; line-height: 1.6; opacity: 0.95; margin-bottom: 24px; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 56px;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    #yesBtn {
+      background: #fff;
+      color: #e11d48;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    #yesBtn:hover { transform: scale(1.06); }
+    #noBtn {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .wa-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">💘</div>
+    <h1>Hai, <div seseorang=""></div>!</h1>
+    <p>
+      Jujur, setiap kali ngobrol sama kamu harinya selalu terasa lebih ringan.
+      Aku mau tanya satu hal… <strong>kamu mau gak jadi pacarku?</strong>
+    </p>
+
+    <div class="actions" id="actions">
+      <button id="yesBtn">Mau banget! 🥰</button>
+      <button id="noBtn">Enggak dulu</button>
+    </div>
+
+    <div class="result" id="result">
+      <div style="font-size: 1.2rem; font-weight: 700;">Yey! Makasih udah nerima aku ❤️</div>
+      <a class="wa-link" id="waLink" target="_blank" rel="noopener">Kirim Kabar ke WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const namaKamu = "[Inisial A]";
+    const emailKamu = "ariyamuhammad1902@gmail.com";
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+    const waLink = document.getElementById("waLink");
+
+    let noCount = 0;
+    const texts = [
+      "Yakin nih?",
+      "Coba pikir lagi dong 🥺",
+      "Tombolnya error tuh",
+      "Jangan gitu dong 😭",
+      "Klik yang putih aja!"
+    ];
+
+    function dodge() {
+      noCount++;
+      noBtn.textContent = texts[Math.min(noCount - 1, texts.length - 1)];
+      const x = (Math.random() - 0.5) * 220;
+      const y = (Math.random() - 0.5) * 140;
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${Math.max(0.55, 1 - noCount * 0.08)})`;
+      yesBtn.style.transform = `scale(${Math.min(1.45, 1 + noCount * 0.08)})`;
+    }
+
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("click", dodge);
+
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("actions").style.display = "none";
+      result.style.display = "block";
+      const pesan = encodeURIComponent(`Hai ${namaKamu}, aku udah buka link-nya dan jawabannya: MAU! ❤️`);
+      waLink.href = `https://wa.me/${nomorWA}?text=${pesan}`;
+    });
+  </script>
+</body>
+</html>
