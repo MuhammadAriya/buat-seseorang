@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buat Kamu ❤️</title>
+  <title>Buat Seseorang ❤️</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -72,12 +72,12 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.2);
     }
-    .wa-link {
+    .mail-link {
       display: inline-block;
       margin-top: 12px;
       padding: 10px 18px;
       border-radius: 999px;
-      background: #22c55e;
+      background: #2563eb;
       color: #fff;
       text-decoration: none;
       font-weight: 700;
@@ -87,7 +87,7 @@
 <body>
   <div class="card">
     <div class="heart">💘</div>
-    <h1>Hai, <div seseorang=""></div>!</h1>
+    <h1>Hai, seseorang!</h1>
     <p>
       Jujur, setiap kali ngobrol sama kamu harinya selalu terasa lebih ringan.
       Aku mau tanya satu hal… <strong>kamu mau gak jadi pacarku?</strong>
@@ -100,18 +100,18 @@
 
     <div class="result" id="result">
       <div style="font-size: 1.2rem; font-weight: 700;">Yey! Makasih udah nerima aku ❤️</div>
-      <a class="wa-link" id="waLink" target="_blank" rel="noopener">Kirim Kabar ke WhatsApp</a>
+      <a class="mail-link" id="mailLink" rel="noopener">Kirim Kabar ke Email</a>
     </div>
   </div>
 
   <script>
-    const namaKamu = "[Inisial A]";
+    const namaKamu = "A";
     const emailKamu = "ariyamuhammad1902@gmail.com";
 
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const result = document.getElementById("result");
-    const waLink = document.getElementById("waLink");
+    const mailLink = document.getElementById("mailLink");
 
     let noCount = 0;
     const texts = [
@@ -137,8 +137,9 @@
     yesBtn.addEventListener("click", () => {
       document.getElementById("actions").style.display = "none";
       result.style.display = "block";
-      const pesan = encodeURIComponent(`Hai ${namaKamu}, aku udah buka link-nya dan jawabannya: MAU! ❤️`);
-      waLink.href = `https://wa.me/${nomorWA}?text=${pesan}`;
+      const subject = encodeURIComponent(`Jawaban buat ${namaKamu} ❤️`);
+      const body = encodeURIComponent(`Hai ${namaKamu}, aku udah buka link-nya dan jawabannya: MAU! ❤️`);
+      mailLink.href = `mailto:${emailKamu}?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
